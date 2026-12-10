@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Privacy Policy for ECE - Energy Consumption Estimator.">
+  <title>Privacy Policy — ECE - Energy Consumption Estimator</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --bg-color: #f4f6f8;
+      --text-color: #16181d;
+      --card-bg: #ffffff;
+      --border-color: #d0d5dd;
+      --accent-hover: #e6ebf1;
+      --nav-text: #16181d;
+    }
+
+    body.dark-mode {
+      --bg-color: #121417;
+      --text-color: #f3f4f6;
+      --card-bg: #1e2126;
+      --border-color: #383e49;
+      --accent-hover: #2a2f38;
+      --nav-text: #f3f4f6;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: Arial, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    header,
+    .top-header,
+    .navbar,
+    footer,
+    .footer-grid,
+    .footer-col {
+      background-color: transparent;
+      color: inherit;
+    }
+
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 2.5%;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-center {
+      text-align: center;
+    }
+
+    .logo-ece {
+      font-size: 3.2rem;
+      font-weight: 900;
+      letter-spacing: 4px;
+      line-height: 1;
+      color: var(--text-color);
+    }
+
+    .logo-ece span,
+    .inline-ece span {
+      background: linear-gradient(135deg, #f3f5f8 0%, #a8b0ba 42%, #e6ebf0 68%, #7e8792 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: #b4bcc6;
+    }
+
+    .inline-ece {
+      font-weight: 800;
+      color: var(--text-color);
+    }
+
+    .logo-subtitle {
+      font-size: 0.92rem;
+      margin-top: 4px;
+      opacity: 0.85;
+    }
+
+    .lang-switcher select {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      color: var(--text-color);
+      cursor: pointer;
+    }
+
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      padding: 12px 2.5%;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .navbar a {
+      color: var(--nav-text);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .navbar a:hover {
+      background: var(--accent-hover);
+    }
+
+    .policy-container {
+      width: 95%;
+      max-width: 820px;
+      margin: 28px auto 40px auto;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 24px 28px;
+      box-sizing: border-box;
+    }
+
+    .policy-container h1 {
+      margin-top: 0;
+      font-size: 1.9rem;
+    }
+
+    .policy-updated {
+      font-size: 0.92rem;
+      font-weight: 600;
+      opacity: 0.85;
+      margin-bottom: 18px;
+    }
+
+    .policy-container h2 {
+      font-size: 1.2rem;
+      margin-top: 22px;
+      margin-bottom: 8px;
+    }
+
+    .policy-container p {
+      line-height: 1.6;
+      margin: 8px 0;
+    }
+
+    footer {
+      width: 95%;
+      max-width: 820px;
+      margin: 0 auto 32px auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .logo-ece {
+        font-size: 2.4rem;
+        letter-spacing: 2px;
+      }
+
+      .policy-container {
+        padding: 18px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-header">
+    <div class="brand-center">
+      <div class="logo-ece">E<span>C</span>E</div>
+      <div class="logo-subtitle">Energy consumption estimator</div>
+    </div>
+
+    <div class="lang-switcher">
+      <label for="pageLang" id="lblLang">Language:</label>
+      <select id="pageLang" onchange="changeLanguage(this.value)">
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="es">Español</option>
+      </select>
+    </div>
+  </header>
+
+  <nav class="navbar" aria-label="Primary navigation">
+    <a href="index.html" id="navHome">Home</a>
+    <a href="about.html" id="navAbout">About us</a>
+    <a href="contents.html" id="navContents">Contents</a>
+    <a href="challenge.html" id="navChallenges">Challenges</a>
+  </nav>
+
+  <main class="policy-container">
+    <h1 id="policyTitle">Privacy Policy</h1>
+    <p class="policy-updated" id="policyUpdated">Last updated: December 10th, 2026</p>
+
+    <h2 id="secDataHeading">1. Information Stored on Your Device</h2>
+    <p id="secDataBody">
+      <span class="inline-ece">E<span>C</span>E</span> (Energy consumption estimator) does not require you to create an account on an external server. Any display name, language selection, theme preference, country choice, or challenge progress you enter is stored locally in your browser using <code>localStorage</code>.
+    </p>
+
+    <h2 id="secUsageHeading">2. How Your Preferences Are Used</h2>
+    <p id="secUsageBody">
+      Your saved preferences are used solely to keep <span class="inline-ece">E<span>C</span>E</span> working the way you set it—such as remembering your chosen language, light or dark display mode, and progress across pages and challenges.
+    </p>
+
+    <h2 id="secPrivacyHeading">3. Your Control Over Your Data</h2>
+    <p id="secPrivacyBody">
+      Because data on <span class="inline-ece">E<span>C</span>E</span> is stored locally in your browser, you can clear or reset it anytime through your browser settings or by signing out and clearing site data.
+    </p>
+  </main>
+
+  <footer>
+    <div class="inline-ece">E<span>C</span>E</div>
+    <a href="index.html" id="backHomeLink">Back to Home</a>
+  </footer>
+
+  <script>
+    const eceBrandHtml = '<span class="inline-ece">E<span>C</span>E</span>';
+
+    const privacyTranslations = {
+      en: {
+        langLabel: "Language:",
+        navHome: "Home",
+        navAbout: "About us",
+        navContents: "Contents",
+        navChallenges: "Challenges",
+        policyTitle: "Privacy Policy",
+        policyUpdated: "Last updated: December 10th, 2026",
+        secDataHeading: "1. Information Stored on Your Device",
+        secDataBody: `${eceBrandHtml} (Energy consumption estimator) does not require you to create an account on an external server. Any display name, language selection, theme preference, country choice, or challenge progress you enter is stored locally in your browser using <code>localStorage</code>.`,
+        secUsageHeading: "2. How Your Preferences Are Used",
+        secUsageBody: `Your saved preferences are used solely to keep ${eceBrandHtml} working the way you set it—such as remembering your chosen language, light or dark display mode, and progress across pages and challenges.`,
+        secPrivacyHeading: "3. Your Control Over Your Data",
+        secPrivacyBody: `Because data on ${eceBrandHtml} is stored locally in your browser, you can clear or reset it anytime through your browser settings or by signing out and clearing site data.`,
+        backHomeLink: "Back to Home"
+      },
+      fr: {
+        langLabel: "Langue :",
+        navHome: "Accueil",
+        navAbout: "À propos",
+        navContents: "Contenu",
+        navChallenges: "Défis",
+        policyTitle: "Politique de confidentialité",
+        policyUpdated: "Dernière mise à jour : 10 décembre 2026",
+        secDataHeading: "1. Informations enregistrées sur votre appareil",
+        secDataBody: `${eceBrandHtml} (Energy consumption estimator) ne nécessite pas la création d'un compte sur un serveur externe. Le nom affiché, la langue choisie, le mode d'affichage, le pays ou la progression des défis sont enregistrés localement dans votre navigateur via <code>localStorage</code>.`,
+        secUsageHeading: "2. Utilisation de vos préférences",
+        secUsageBody: `Vos préférences enregistrées servent uniquement au bon fonctionnement de ${eceBrandHtml} selon vos réglages, comme la conservation de la langue, du mode clair ou sombre et de votre progression sur les pages et les défis.`,
+        secPrivacyHeading: "3. Contrôle de vos données",
+        secPrivacyBody: `Comme les données de ${eceBrandHtml} sont stockées localement dans votre navigateur, vous pouvez les effacer ou les réinitialiser à tout moment dans les paramètres de votre navigateur ou en vous déconnectant et en effaçant les données du site.`,
+        backHomeLink: "Retour à l'accueil"
+      },
+      es: {
+        langLabel: "Idioma:",
+        navHome: "Inicio",
+        navAbout: "Sobre nosotros",
+        navContents: "Contenido",
+        navChallenges: "Desafíos",
+        policyTitle: "Política de privacidad",
+        policyUpdated: "Última actualización: 10 de diciembre de 2026",
+        secDataHeading: "1. Información guardada en tu dispositivo",
+        secDataBody: `${eceBrandHtml} (Energy consumption estimator) no requiere crear una cuenta en un servidor externo. El nombre visible, el idioma elegido, el modo de pantalla, el país o el progreso de los retos se guardan localmente en tu navegador mediante <code>localStorage</code>.`,
+        secUsageHeading: "2. Cómo se usan tus preferencias",
+        secUsageBody: `Tus preferencias guardadas se usan únicamente para que ${eceBrandHtml} funcione como lo configuraste, como recordar el idioma elegido, el modo claro u oscuro y tu avance en las páginas y los retos.`,
+        secPrivacyHeading: "3. Control sobre tus datos",
+        secPrivacyBody: `Como los datos de ${eceBrandHtml} se guardan localmente en tu navegador, puedes borrarlos o restablecerlos en cualquier momento desde la configuración de tu navegador o cerrando sesión y borrando los datos del sitio.`,
+        backHomeLink: "Volver al inicio"
+      }
+    };
+
+    function changeLanguage(lang) {
+      const activeLang = privacyTranslations[lang] ? lang : "en";
+      localStorage.setItem("eceLang", activeLang);
+      document.documentElement.lang = activeLang;
+
+      const t = privacyTranslations[activeLang];
+      document.getElementById("pageLang").value = activeLang;
+      document.getElementById("lblLang").textContent = t.langLabel;
+      document.getElementById("navHome").textContent = t.navHome;
+      document.getElementById("navAbout").textContent = t.navAbout;
+      document.getElementById("navContents").textContent = t.navContents;
+      document.getElementById("navChallenges").textContent = t.navChallenges;
+      document.getElementById("policyTitle").textContent = t.policyTitle;
+      document.getElementById("policyUpdated").textContent = t.policyUpdated;
+      document.getElementById("secDataHeading").textContent = t.secDataHeading;
+      document.getElementById("secDataBody").innerHTML = t.secDataBody;
+      document.getElementById("secUsageHeading").textContent = t.secUsageHeading;
+      document.getElementById("secUsageBody").innerHTML = t.secUsageBody;
+      document.getElementById("secPrivacyHeading").textContent = t.secPrivacyHeading;
+      document.getElementById("secPrivacyBody").innerHTML = t.secPrivacyBody;
+      document.getElementById("backHomeLink").textContent = t.backHomeLink;
+    }
+
+    const savedTheme = localStorage.getItem("eceTheme") || "light";
+    if (savedTheme === "dark") {
+      document.body.classList.add("dark-mode");
+    }
+
+    const savedLang = localStorage.getItem("eceLang") || "en";
+    changeLanguage(savedLang);
+  </script>
+</body>
+</html>

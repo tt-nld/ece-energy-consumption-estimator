@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Energy Consumption Estimator (ECE): learn about electricity, estimate appliance energy consumption, and take on daily energy challenges.">
+  <title>ECE - Energy Consumption Estimator</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #f4f6f8;
+      --text-color: #16181d;
+      --card-bg: #ffffff;
+      --border-color: #d0d5dd;
+      --accent-hover: #e6ebf1;
+      --nav-text: #16181d;
+    }
+
+    body.dark-mode {
+      --bg-color: #121417;
+      --text-color: #f3f4f6;
+      --card-bg: #1e2126;
+      --border-color: #383e49;
+      --accent-hover: #2a2f38;
+      --nav-text: #f3f4f6;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: Arial, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    header,
+    .top-header,
+    .navbar,
+    footer,
+    .footer-grid,
+    .footer-col {
+      background-color: transparent;
+      color: inherit;
+    }
+
+    .navbar a {
+      color: var(--nav-text);
+      text-decoration: none;
+    }
+
+    .footer-col p,
+    .footer-col h4,
+    .footer-col span,
+    .footer-col a {
+      color: inherit;
+    }
+
+    /* Grand ECE title with clearer metallic gray C */
+    .logo-ece {
+      font-size: 3.5rem;
+      font-weight: 900;
+      letter-spacing: 4px;
+      line-height: 1;
+    }
+
+    .logo-ece span {
+      background: linear-gradient(135deg, #f3f5f8 0%, #a8b0ba 42%, #e6ebf0 68%, #7e8792 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: #b4bcc6;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: none;
+      border: none;
+      color: var(--text-color);
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    /* Active nav tab with light metallic purple/lilac ombre */
+    .navbar a.active {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f9f4ff 0%, #e4d6fa 45%, #f1e8fe 75%, #d3bdf5 100%);
+      color: #2c1e4a;
+      border: 1px solid #dac8f7;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.9), 0 2px 6px rgba(145, 112, 199, 0.18);
+      font-weight: 700;
+    }
+
+    /* Open flow without extra surface container, inset slightly from device edges */
+    .hero-section {
+      width: 95%;
+      margin: 18px auto 28px auto;
+    }
+
+    .hero-banner-img {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .hero-caption-block {
+      text-align: center;
+      margin: 18px auto 14px auto;
+    }
+
+    .hero-headline {
+      margin: 0 0 8px 0;
+      font-family: 'Amatic SC', 'Arial Narrow', Impact, sans-serif;
+      font-size: 2.35rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      line-height: 1.15;
+    }
+
+    .hero-subline {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .hero-meta-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .hero-date-text {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-color);
+      cursor: default;
+    }
+
+    .share-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      color: var(--text-color);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .share-action-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .footer-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    /* Panels for 3-bar menu, search, and sign-in */
+    .utility-panel {
+      display: none;
+      background: var(--card-bg);
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      padding: 16px 20px;
+      margin: 10px 2.5%;
+      border-radius: 8px;
+    }
+
+    .utility-panel.open {
+      display: block;
+    }
+
+    .drawer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .drawer-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .theme-buttons button,
+    .utility-panel button,
+    .utility-panel select,
+    .utility-panel input,
+    footer select {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      color: var(--text-color);
+      cursor: pointer;
+    }
+
+    .theme-buttons button.active-theme {
+      font-weight: bold;
+      border-width: 2px;
+      background: var(--accent-hover);
+    }
+
+    .search-results-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .search-result-link {
+      display: block;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--bg-color);
+      color: var(--text-color);
+      text-decoration: none;
+      border: 1px solid var(--border-color);
+      font-weight: 600;
+    }
+
+    .search-result-link span {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 400;
+      opacity: 0.8;
+      margin-top: 2px;
+    }
+
+    .search-result-link:hover {
+      background: var(--accent-hover);
+    }
+
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .social-links a {
+      text-decoration: none;
+      color: var(--text-color);
+      font-weight: bold;
+    }
+
+    @media (max-width: 640px) {
+      .logo-ece {
+        font-size: 2.6rem;
+        letter-spacing: 2px;
+      }
+
+      .hero-banner-img {
+        max-height: 260px;
+      }
+
+      .hero-headline {
+        font-size: 1.85rem;
+      }
+
+      .navbar {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-header">
+    <button class="menu-square-btn" onclick="togglePanel('menuDrawer')" aria-label="Menu">☰</button>
+    <div class="brand-center">
+      <div class="logo-ece">E<span>C</span>E</div>
+      <div class="logo-subtitle">Energy consumption estimator</div>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" onclick="togglePanel('searchPanel')" aria-label="Search" title="Search">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+      <button class="icon-btn" onclick="togglePanel('signInPanel')" aria-label="Sign in" title="Sign in">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <circle cx="12" cy="9" r="3"></circle>
+          <path d="M6.5 19a6.5 6.5 0 0 1 11 0"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="menuDrawer" class="utility-panel">
+    <div class="drawer-row">
+      <strong id="lblDisplayMode">Display Mode:</strong>
+      <div class="theme-buttons">
+        <button id="btnLight" class="active-theme" onclick="setTheme('light')">Light Mode</button>
+        <button id="btnDark" onclick="setTheme('dark')">Dark Mode</button>
+      </div>
+    </div>
+    <div class="drawer-row">
+      <label for="drawerLang"><strong id="lblLanguage">Language:</strong></label>
+      <select id="drawerLang" onchange="changeLanguage(this.value)">
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="es">Español</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="searchPanel" class="utility-panel">
+    <h3 id="lblSearchTitle" style="margin-top: 0;">Search ECE</h3>
+    <div class="drawer-row">
+      <input type="text" id="researchInput" oninput="runSearchFilter()" placeholder="What is electricity? How to calculate electricity? Check out the content..." style="flex: 1; min-width: 220px;">
+      <select id="researchTopicSelect" onchange="runSearchFilter()">
+        <option value="all" id="optAllTopics">All Topics</option>
+        <option value="electricity" id="optElectricity">Understanding Electricity</option>
+        <option value="calculator" id="optCalculator">Appliance Energy Consumption Estimator Tool (Electricity Calculator)</option>
+        <option value="contents" id="optContents">Check out the content</option>
+      </select>
+    </div>
+    <div class="search-results-list" id="searchResultsList">
+      <a href="understanding-electricity.html" class="search-result-link" data-topic="electricity"
+         data-keywords="understanding electricity all about electricity what is electricity electricity basics charge voltage current resistance power conductors insulators ohms law"
+         id="linkElecMain">
+        Understanding Electricity
+        <span id="descElecMain">All about electricity • What is electricity? • Voltage, current, power &amp; Ohm's law</span>
+      </a>
+      <a href="understanding-electricity.html" class="search-result-link" data-topic="electricity"
+         data-keywords="all about electricity what is electricity how electricity works understanding electricity"
+         id="linkElecAlt">
+        All about electricity / What is electricity?
+        <span id="descElecAlt">Opens Understanding Electricity</span>
+      </a>
+
+      <a href="estimator-tool.html" class="search-result-link" data-topic="calculator"
+         data-keywords="appliance energy consumption estimator tool electricity calculator how to calculate electricity appliance energy estimator kwh watts"
+         id="linkCalcMain">
+        Appliance Energy Consumption Estimator Tool (Electricity Calculator)
+        <span id="descCalcMain">How to calculate electricity • Appliance energy estimator • Estimate daily &amp; monthly kWh</span>
+      </a>
+      <a href="estimator-tool.html" class="search-result-link" data-topic="calculator"
+         data-keywords="electricity calculator how to calculate electricity calculate kwh appliance watts"
+         id="linkCalcAlt">
+        Electricity Calculator / How to calculate electricity
+        <span id="descCalcAlt">Opens the Appliance Energy Consumption Estimator Tool</span>
+      </a>
+
+      <a href="contents.html" class="search-result-link" data-topic="contents"
+         data-keywords="check out the content contents menu topics pages overview"
+         id="linkContents">
+        Check out the content
+        <span id="descContents">Browse all ECE pages and topics</span>
+      </a>
+    </div>
+  </div>
+
+  <div id="signInPanel" class="utility-panel">
+    <div id="signedOutView">
+      <h3 id="lblSignInTitle" style="margin-top: 0;">Sign in to ECE</h3>
+      <input type="text" id="signInName" placeholder="Username or Name">
+      <input type="email" id="signInEmail" placeholder="Email">
+      <button id="btnSignInSubmit" onclick="completeSignIn()">Sign In</button>
+    </div>
+    <div id="signedInView" style="display: none;">
+      <p id="welcomeUserText"></p>
+      <button id="btnSignOut" onclick="signOutUser()">Sign Out</button>
+    </div>
+  </div>
+
+  <div class="divider-line"></div>
+
+  <nav class="navbar">
+    <a href="index.html" class="active">
+      <span id="navHome">Home</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5L12 3l9 7.5"></path>
+        <path d="M5 9.5V20h14V9.5"></path>
+      </svg>
+    </a>
+    <a href="about.html" id="navAbout">About us</a>
+    <a href="contents.html" id="navContents">Contents</a>
+    <a href="challenge.html" id="navChallenges">Challenges</a>
+  </nav>
+
+  <main class="hero-section">
+    <img src="lightning.jpg.jpeg" alt="Lightning and electricity" class="hero-banner-img">
+
+    <div class="hero-caption-block">
+      <h1 class="hero-headline" id="homeHeroTitle">PUT A STOP ON THE AMP, DON'T LET THE POWER TRAMP!</h1>
+      <p class="hero-subline" id="homeHeroDesc">
+        Did you ever wonder how much electricity is consumed by your daily appliances? Let's check it out together.
+      </p>
+    </div>
+
+    <div class="hero-meta-bar">
+      <span class="hero-date-text" id="homeDateText">December 10th, 2026</span>
+      <button type="button" class="share-action-btn" id="btnSharePage" onclick="shareHomePage()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+        </svg>
+        <span id="lblShare">Share</span>
+      </button>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-logo-box">
+      <div class="logo-ece">E<span>C</span>E</div>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4 id="footerResources">RESOURCES</h4>
+        <div class="footer-items-list">
+          <span id="footerPictures">Pictures</span>
+          <span id="footerGraphics">Digital graphics</span>
+          <span id="footerArticles">Articles</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 id="footerFollow">Join us on</h4>
+        <div class="social-links">
+          <a href="https://www.tiktok.com/@ece_electricity_cons_est?_r=1&_t=ZS-9C5ixkPXP4k" target="_blank" rel="noopener">TikTok</a>
+        </div>
+      </div>
+      <div class="footer-col footer-right">
+        <p>🌐 <span id="selectedCountryDisplay">DRC</span> |
+          <select id="countrySelect" onchange="changeCountry(this.value)" aria-label="Select country">
+            <option value="DRC" selected>DRC</option>
+            <option value="Congo-Brazzaville">Congo-Brazzaville</option>
+            <option value="Angola">Angola</option>
+            <option value="Belgium">Belgium</option>
+            <option value="Brazil">Brazil</option>
+            <option value="Canada">Canada</option>
+            <option value="China">China</option>
+            <option value="France">France</option>
+            <option value="Germany">Germany</option>
+            <option value="Ghana">Ghana</option>
+            <option value="India">India</option>
+            <option value="Japan">Japan</option>
+            <option value="Kenya">Kenya</option>
+            <option value="Mexico">Mexico</option>
+            <option value="Morocco">Morocco</option>
+            <option value="Nigeria">Nigeria</option>
+            <option value="Rwanda">Rwanda</option>
+            <option value="Senegal">Senegal</option>
+            <option value="South Africa">South Africa</option>
+            <option value="Spain">Spain</option>
+            <option value="United Kingdom">United Kingdom</option>
+            <option value="United States">United States</option>
+            <option value="Zambia">Zambia</option>
+          </select>
+          |
+          <select id="footerLang" onchange="changeLanguage(this.value)" aria-label="Select language">
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+          </select>
+        </p>
+        <br>
+        <a href="privacy.html" id="footerPrivacy">Privacy policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        displayMode: "Display Mode:",
+        btnLight: "Light Mode",
+        btnDark: "Dark Mode",
+        language: "Language:",
+        searchTitle: "Search ECE",
+        searchPlaceholder: "What is electricity? How to calculate electricity? Check out the content...",
+        optAllTopics: "All Topics",
+        optElectricity: "Understanding Electricity",
+        optCalculator: "Appliance Energy Consumption Estimator Tool (Electricity Calculator)",
+        optContents: "Check out the content",
+        linkElecMain: "Understanding Electricity",
+        descElecMain: "All about electricity • What is electricity? • Voltage, current, power & Ohm's law",
+        linkElecAlt: "All about electricity / What is electricity?",
+        descElecAlt: "Opens Understanding Electricity",
+        linkCalcMain: "Appliance Energy Consumption Estimator Tool (Electricity Calculator)",
+        descCalcMain: "How to calculate electricity • Appliance energy estimator • Estimate daily & monthly kWh",
+        linkCalcAlt: "Electricity Calculator / How to calculate electricity",
+        descCalcAlt: "Opens the Appliance Energy Consumption Estimator Tool",
+        linkContents: "Check out the content",
+        descContents: "Browse all ECE pages and topics",
+        signInTitle: "Sign in to ECE",
+        namePlaceholder: "Username or Name",
+        emailPlaceholder: "Email",
+        btnSignIn: "Sign In",
+        btnSignOut: "Sign Out",
+        signedInAs: "Signed in as ",
+        navHome: "Home",
+        navAbout: "About us",
+        navContents: "Contents",
+        navChallenges: "Challenges",
+        homeDateText: "December 10th, 2026",
+        lblShare: "Share",
+        shareCopied: "Link copied! Share Energy Consumption Estimator (ECE) with your friends.",
+        homeHeroTitle: "PUT A STOP ON THE AMP, DON'T LET THE POWER TRAMP!",
+        homeHeroDesc: "Did you ever wonder how much electricity is consumed by your daily appliances? Let's check it out together.",
+        footerResources: "RESOURCES",
+        footerPictures: "Pictures",
+        footerGraphics: "Digital graphics",
+        footerArticles: "Articles",
+        footerFollow: "Join us on",
+        footerPrivacy: "Privacy policy"
+      },
+      fr: {
+        displayMode: "Mode d'affichage :",
+        btnLight: "Mode clair",
+        btnDark: "Mode sombre",
+        language: "Langue :",
+        searchTitle: "Rechercher sur ECE",
+        searchPlaceholder: "Qu'est-ce que l'électricité ? Comment calculer l'électricité ? Voir le contenu...",
+        optAllTopics: "Tous les sujets",
+        optElectricity: "Comprendre l'électricité",
+        optCalculator: "Outil d'estimation de la consommation énergétique des appareils (Calculateur d'électricité)",
+        optContents: "Découvrir le contenu",
+        linkElecMain: "Comprendre l'électricité",
+        descElecMain: "Tout sur l'électricité • Qu'est-ce que l'électricité ? • Tension, courant, puissance et loi d'Ohm",
+        linkElecAlt: "Tout sur l'électricité / Qu'est-ce que l'électricité ?",
+        descElecAlt: "Ouvre Comprendre l'électricité",
+        linkCalcMain: "Outil d'estimation de la consommation énergétique des appareils (Calculateur d'électricité)",
+        descCalcMain: "Comment calculer l'électricité • Estimateur d'appareils • Estimer les kWh",
+        linkCalcAlt: "Calculateur d'électricité / Comment calculer l'électricité",
+        descCalcAlt: "Ouvre l'outil d'estimation de la consommation énergétique",
+        linkContents: "Découvrir le contenu",
+        descContents: "Parcourir toutes les pages et sections d'ECE",
+        signInTitle: "Se connecter à ECE",
+        namePlaceholder: "Nom d'utilisateur ou nom",
+        emailPlaceholder: "Adresse e-mail",
+        btnSignIn: "Se connecter",
+        btnSignOut: "Se déconnecter",
+        signedInAs: "Connecté en tant que ",
+        navHome: "Accueil",
+        navAbout: "À propos",
+        navContents: "Contenu",
+        navChallenges: "Défis",
+        homeDateText: "10 décembre 2026",
+        lblShare: "Partager",
+        shareCopied: "Lien copié ! Partagez Energy consumption estimator (ECE) avec vos amis.",
+        homeHeroTitle: "METTEZ UN FREIN À L'AMPÈRE, NE LAISSEZ PAS L'ÉNERGIE S'ÉCHAPPER !",
+        homeHeroDesc: "Vous êtes-vous déjà demandé combien d'électricité consomment vos appareils du quotidien ? Vérifions cela ensemble.",
+        footerResources: "RESSOURCES",
+        footerPictures: "Images",
+        footerGraphics: "Graphiques numériques",
+        footerArticles: "Articles",
+        footerFollow: "Rejoignez-nous sur",
+        footerPrivacy: "Politique de confidentialité"
+      },
+      es: {
+        displayMode: "Modo de pantalla:",
+        btnLight: "Modo claro",
+        btnDark: "Modo oscuro",
+        language: "Idioma:",
+        searchTitle: "Buscar en ECE",
+        searchPlaceholder: "¿Qué es la electricidad? ¿Cómo calcular la electricidad? Ver el contenido...",
+        optAllTopics: "Todos los temas",
+        optElectricity: "Entendiendo la electricidad",
+        optCalculator: "Herramienta estimadora de consumo energético de electrodomésticos (Calculadora de electricidad)",
+        optContents: "Ver el contenido",
+        linkElecMain: "Entendiendo la electricidad",
+        descElecMain: "Todo sobre la electricidad • ¿Qué es la electricidad? • Voltaje, corriente, potencia y ley de Ohm",
+        linkElecAlt: "Todo sobre la electricidad / ¿Qué es la electricidad?",
+        descElecAlt: "Abre Entendiendo la electricidad",
+        linkCalcMain: "Herramienta estimadora de consumo energético de electrodomésticos (Calculadora de electricidad)",
+        descCalcMain: "Cómo calcular la electricidad • Estimador de aparatos • Calcular kWh",
+        linkCalcAlt: "Calculadora de electricidad / Cómo calcular la electricidad",
+        descCalcAlt: "Abre la herramienta estimadora de consumo energético",
+        linkContents: "Ver el contenido",
+        descContents: "Explora todas las páginas y temas de ECE",
+        signInTitle: "Iniciar sesión en ECE",
+        namePlaceholder: "Usuario o nombre",
+        emailPlaceholder: "Correo electrónico",
+        btnSignIn: "Iniciar sesión",
+        btnSignOut: "Cerrar sesión",
+        signedInAs: "Conectado como ",
+        navHome: "Inicio",
+        navAbout: "Sobre nosotros",
+        navContents: "Contenido",
+        navChallenges: "Desafíos",
+        homeDateText: "10 de diciembre de 2026",
+        lblShare: "Compartir",
+        shareCopied: "¡Enlace copiado! Comparte Energy consumption estimator (ECE) con tus amigos.",
+        homeHeroTitle: "¡PON UN ALTO AL AMPERIO, NO DEJES QUE LA ENERGÍA SE ESCAPE!",
+        homeHeroDesc: "¿Alguna vez te has preguntado cuánta electricidad consumen tus electrodomésticos diarios? Revisémoslo juntos.",
+        footerResources: "RECURSOS",
+        footerPictures: "Imágenes",
+        footerGraphics: "Gráficos digitales",
+        footerArticles: "Artículos",
+        footerFollow: "Únete a nosotros en",
+        footerPrivacy: "Política de privacidad"
+      }
+    };
+
+    let currentLang = localStorage.getItem("eceLang") || "en";
+
+    function runSearchFilter() {
+      const query = document.getElementById("researchInput").value.trim().toLowerCase();
+      const topic = document.getElementById("researchTopicSelect").value;
+      const links = document.querySelectorAll("#searchResultsList .search-result-link");
+
+      links.forEach(link => {
+        const linkTopic = link.getAttribute("data-topic");
+        const keywords = (link.getAttribute("data-keywords") || "").toLowerCase();
+        const combinedText = (link.textContent + " " + keywords).toLowerCase();
+        const matchesTopic = topic === "all" || topic === linkTopic;
+        const matchesQuery = !query || combinedText.includes(query);
+        link.style.display = (matchesTopic && matchesQuery) ? "block" : "none";
+      });
+    }
+
+    function shareHomePage() {
+      const shareUrl = window.location.href;
+      const shareTitle = "ECE - Energy consumption estimator";
+      const shareText = translations[currentLang].homeHeroTitle;
+
+      if (navigator.share && window.location.protocol !== "file:") {
+        navigator.share({
+          title: shareTitle,
+          text: shareText,
+          url: shareUrl
+        }).catch(() => {});
+        return;
+      }
+
+      if (navigator.clipboard && window.location.protocol !== "file:") {
+        navigator.clipboard.writeText(shareUrl).catch(() => {});
+      }
+      alert(`${translations[currentLang].shareCopied}\n${shareUrl}`);
+    }
+
+    function togglePanel(panelId) {
+      const panels = ["menuDrawer", "searchPanel", "signInPanel"];
+      panels.forEach(id => {
+        const el = document.getElementById(id);
+        if (id === panelId) {
+          el.classList.toggle("open");
+        } else {
+          el.classList.remove("open");
+        }
+      });
+    }
+
+    function setTheme(mode) {
+      document.body.classList.remove("dark-mode");
+      document.getElementById("btnLight").classList.remove("active-theme");
+      document.getElementById("btnDark").classList.remove("active-theme");
+
+      if (mode === "dark") {
+        document.body.classList.add("dark-mode");
+        document.getElementById("btnDark").classList.add("active-theme");
+      } else {
+        document.getElementById("btnLight").classList.add("active-theme");
+        mode = "light";
+      }
+      localStorage.setItem("eceTheme", mode);
+    }
+
+    function changeLanguage(lang) {
+      currentLang = translations[lang] ? lang : "en";
+      localStorage.setItem("eceLang", currentLang);
+      const t = translations[currentLang];
+
+      document.getElementById("drawerLang").value = currentLang;
+      document.getElementById("footerLang").value = currentLang;
+
+      document.getElementById("lblDisplayMode").textContent = t.displayMode;
+      document.getElementById("btnLight").textContent = t.btnLight;
+      document.getElementById("btnDark").textContent = t.btnDark;
+      document.getElementById("lblLanguage").textContent = t.language;
+
+      document.getElementById("lblSearchTitle").textContent = t.searchTitle;
+      document.getElementById("researchInput").placeholder = t.searchPlaceholder;
+      document.getElementById("optAllTopics").textContent = t.optAllTopics;
+      document.getElementById("optElectricity").textContent = t.optElectricity;
+      document.getElementById("optCalculator").textContent = t.optCalculator;
+      document.getElementById("optContents").textContent = t.optContents;
+
+      document.getElementById("linkElecMain").firstChild.textContent = t.linkElecMain;
+      document.getElementById("descElecMain").textContent = t.descElecMain;
+      document.getElementById("linkElecAlt").firstChild.textContent = t.linkElecAlt;
+      document.getElementById("descElecAlt").textContent = t.descElecAlt;
+      document.getElementById("linkCalcMain").firstChild.textContent = t.linkCalcMain;
+      document.getElementById("descCalcMain").textContent = t.descCalcMain;
+      document.getElementById("linkCalcAlt").firstChild.textContent = t.linkCalcAlt;
+      document.getElementById("descCalcAlt").textContent = t.descCalcAlt;
+      document.getElementById("linkContents").firstChild.textContent = t.linkContents;
+      document.getElementById("descContents").textContent = t.descContents;
+
+      document.getElementById("lblSignInTitle").textContent = t.signInTitle;
+      document.getElementById("signInName").placeholder = t.namePlaceholder;
+      document.getElementById("signInEmail").placeholder = t.emailPlaceholder;
+      document.getElementById("btnSignInSubmit").textContent = t.btnSignIn;
+      document.getElementById("btnSignOut").textContent = t.btnSignOut;
+
+      document.getElementById("navHome").textContent = t.navHome;
+      document.getElementById("navAbout").textContent = t.navAbout;
+      document.getElementById("navContents").textContent = t.navContents;
+      document.getElementById("navChallenges").textContent = t.navChallenges;
+
+      document.getElementById("homeDateText").textContent = t.homeDateText;
+      document.getElementById("lblShare").textContent = t.lblShare;
+      document.getElementById("homeHeroTitle").textContent = t.homeHeroTitle;
+      document.getElementById("homeHeroDesc").textContent = t.homeHeroDesc;
+
+      document.getElementById("footerResources").textContent = t.footerResources;
+      document.getElementById("footerPictures").textContent = t.footerPictures;
+      document.getElementById("footerGraphics").textContent = t.footerGraphics;
+      document.getElementById("footerArticles").textContent = t.footerArticles;
+      document.getElementById("footerFollow").textContent = t.footerFollow;
+      document.getElementById("footerPrivacy").textContent = t.footerPrivacy;
+
+      renderAuthState();
+    }
+
+    function changeCountry(country) {
+      document.getElementById("selectedCountryDisplay").textContent = country;
+      document.getElementById("countrySelect").value = country;
+      localStorage.setItem("eceCountry", country);
+    }
+
+    function completeSignIn() {
+      const name = document.getElementById("signInName").value.trim();
+      const email = document.getElementById("signInEmail").value.trim();
+      if (!name && !email) return;
+      localStorage.setItem("eceSignedInUser", name || email);
+      renderAuthState();
+    }
+
+    function signOutUser() {
+      localStorage.removeItem("eceSignedInUser");
+      renderAuthState();
+    }
+
+    function renderAuthState() {
+      const user = localStorage.getItem("eceSignedInUser");
+      const outView = document.getElementById("signedOutView");
+      const inView = document.getElementById("signedInView");
+      const t = translations[currentLang];
+      if (user) {
+        outView.style.display = "none";
+        inView.style.display = "block";
+        document.getElementById("welcomeUserText").textContent = t.signedInAs + user;
+      } else {
+        outView.style.display = "block";
+        inView.style.display = "none";
+      }
+    }
+
+    const savedTheme = localStorage.getItem("eceTheme") || "light";
+    const savedCountry = localStorage.getItem("eceCountry") || "DRC";
+    setTheme(savedTheme);
+    changeCountry(savedCountry);
+    changeLanguage(currentLang);
+  </script>
+</body>
+</html>

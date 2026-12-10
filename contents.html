@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECE - Contents</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --bg-color: #f4f6f8;
+      --text-color: #16181d;
+      --card-bg: #ffffff;
+      --border-color: #d0d5dd;
+      --accent-hover: #e6ebf1;
+      --nav-text: #16181d;
+    }
+
+    body.dark-mode {
+      --bg-color: #121417;
+      --text-color: #f3f4f6;
+      --card-bg: #1e2126;
+      --border-color: #383e49;
+      --accent-hover: #2a2f38;
+      --nav-text: #f3f4f6;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: Arial, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    header,
+    .top-header,
+    .navbar,
+    footer,
+    .footer-grid,
+    .footer-col {
+      background-color: transparent;
+      color: inherit;
+    }
+
+    .navbar a {
+      color: var(--nav-text);
+      text-decoration: none;
+    }
+
+    .footer-col p,
+    .footer-col h4,
+    .footer-col span,
+    .footer-col a {
+      color: inherit;
+    }
+
+    .logo-ece {
+      font-size: 3.5rem;
+      font-weight: 900;
+      letter-spacing: 4px;
+      line-height: 1;
+    }
+
+    .logo-ece span {
+      background: linear-gradient(135deg, #f3f5f8 0%, #a8b0ba 42%, #e6ebf0 68%, #7e8792 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: #b4bcc6;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: none;
+      border: none;
+      color: var(--text-color);
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .navbar a.active {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f9f4ff 0%, #e4d6fa 45%, #f1e8fe 75%, #d3bdf5 100%);
+      color: #2c1e4a;
+      border: 1px solid #dac8f7;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.9), 0 2px 6px rgba(145, 112, 199, 0.18);
+      font-weight: 700;
+    }
+
+    .contents-container {
+      max-width: 960px;
+      margin: 28px auto;
+      padding: 0 20px;
+    }
+
+    .contents-card {
+      background: var(--card-bg);
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 26px;
+    }
+
+    .contents-card h2 {
+      margin-top: 0;
+      font-size: 1.45rem;
+    }
+
+    .section-tabs {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .section-tab-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 18px;
+      font-size: 0.95rem;
+      border-radius: 999px;
+      text-decoration: none;
+      background: linear-gradient(135deg, #fbf7ff 0%, #e8dcfb 50%, #d8c2f7 100%);
+      color: #2c1e4a;
+      border: 1px solid #d5c1f5;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 2px 5px rgba(145, 112, 199, 0.16);
+      font-weight: 600;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .section-tab-link:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(145, 112, 199, 0.25);
+    }
+
+    .footer-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .utility-panel {
+      display: none;
+      background: var(--card-bg);
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      padding: 16px 20px;
+      margin: 10px 20px;
+      border-radius: 8px;
+    }
+
+    .utility-panel.open {
+      display: block;
+    }
+
+    .drawer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .drawer-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .theme-buttons button,
+    .utility-panel button,
+    .utility-panel select,
+    .utility-panel input,
+    footer select {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      color: var(--text-color);
+      cursor: pointer;
+    }
+
+    .theme-buttons button.active-theme {
+      font-weight: bold;
+      border-width: 2px;
+      background: var(--accent-hover);
+    }
+
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .social-links a {
+      text-decoration: none;
+      color: var(--text-color);
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-header">
+    <button class="menu-square-btn" onclick="togglePanel('menuDrawer')" aria-label="Menu">☰</button>
+    <div class="brand-center">
+      <div class="logo-ece">E<span>C</span>E</div>
+      <div class="logo-subtitle">Energy consumption estimator</div>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" onclick="togglePanel('signInPanel')" aria-label="Sign in" title="Sign in">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <circle cx="12" cy="9" r="3"></circle>
+          <path d="M6.5 19a6.5 6.5 0 0 1 11 0"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="menuDrawer" class="utility-panel">
+    <div class="drawer-row">
+      <strong id="lblDisplayMode">Display Mode:</strong>
+      <div class="theme-buttons">
+        <button id="btnLight" class="active-theme" onclick="setTheme('light')">Light Mode</button>
+        <button id="btnDark" onclick="setTheme('dark')">Dark Mode</button>
+      </div>
+    </div>
+    <div class="drawer-row">
+      <label for="drawerLang"><strong id="lblLanguage">Language:</strong></label>
+      <select id="drawerLang" onchange="changeLanguage(this.value)">
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="es">Español</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="signInPanel" class="utility-panel">
+    <div id="signedOutView">
+      <h3 id="lblSignInTitle" style="margin-top: 0;">Sign in to ECE</h3>
+      <input type="text" id="signInName" placeholder="Username or Name">
+      <input type="email" id="signInEmail" placeholder="Email">
+      <button id="btnSignInSubmit" onclick="completeSignIn()">Sign In</button>
+    </div>
+    <div id="signedInView" style="display: none;">
+      <p id="welcomeUserText"></p>
+      <button id="btnSignOut" onclick="signOutUser()">Sign Out</button>
+    </div>
+  </div>
+
+  <div class="divider-line"></div>
+
+  <nav class="navbar">
+    <a href="index.html">
+      <span id="navHome">Home</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5L12 3l9 7.5"></path>
+        <path d="M5 9.5V20h14V9.5"></path>
+      </svg>
+    </a>
+    <a href="about.html" id="navAbout">About us</a>
+    <a href="contents.html" class="active" id="navContents">Contents</a>
+    <a href="challenge.html" id="navChallenges">Challenges</a>
+  </nav>
+
+  <main class="contents-container">
+    <div class="contents-card">
+      <h2 id="contentsHeading">Contents</h2>
+      <p id="contentsIntro">Select a topic below to open its page:</p>
+
+      <div class="section-tabs">
+        <a href="understanding-electricity.html" class="section-tab-link" id="tabElectricity">
+          Understanding Electricity
+        </a>
+        <a href="estimator-tool.html" class="section-tab-link" id="tabEstimator">
+          Appliance Energy Consumption Estimator Tool
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-logo-box">
+      <div class="logo-ece">E<span>C</span>E</div>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4 id="footerResources">RESOURCES</h4>
+        <div class="footer-items-list">
+          <span id="footerPictures">Pictures</span>
+          <span id="footerGraphics">Digital graphics</span>
+          <span id="footerArticles">Articles</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 id="footerFollow">Join us on</h4>
+        <div class="social-links">
+          <a href="https://www.tiktok.com/@ece_electricity_cons_est?_r=1&_t=ZS-9C5ixkPXP4k" target="_blank" rel="noopener">TikTok</a>
+        </div>
+      </div>
+      <div class="footer-col footer-right">
+        <p>🌐 <span id="selectedCountryDisplay">DRC</span> |
+          <select id="countrySelect" onchange="changeCountry(this.value)" aria-label="Select country">
+            <option value="DRC" selected>DRC</option>
+            <option value="Congo-Brazzaville">Congo-Brazzaville</option>
+            <option value="Angola">Angola</option>
+            <option value="Belgium">Belgium</option>
+            <option value="Brazil">Brazil</option>
+            <option value="Canada">Canada</option>
+            <option value="China">China</option>
+            <option value="France">France</option>
+            <option value="Germany">Germany</option>
+            <option value="Ghana">Ghana</option>
+            <option value="India">India</option>
+            <option value="Japan">Japan</option>
+            <option value="Kenya">Kenya</option>
+            <option value="Mexico">Mexico</option>
+            <option value="Morocco">Morocco</option>
+            <option value="Nigeria">Nigeria</option>
+            <option value="Rwanda">Rwanda</option>
+            <option value="Senegal">Senegal</option>
+            <option value="South Africa">South Africa</option>
+            <option value="Spain">Spain</option>
+            <option value="United Kingdom">United Kingdom</option>
+            <option value="United States">United States</option>
+            <option value="Zambia">Zambia</option>
+          </select>
+          |
+          <select id="footerLang" onchange="changeLanguage(this.value)" aria-label="Select language">
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+          </select>
+        </p>
+        <br>
+        <a href="privacy.html" id="footerPrivacy">Privacy policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        displayMode: "Display Mode:",
+        btnLight: "Light Mode",
+        btnDark: "Dark Mode",
+        language: "Language:",
+        signInTitle: "Sign in to ECE",
+        namePlaceholder: "Username or Name",
+        emailPlaceholder: "Email",
+        btnSignIn: "Sign In",
+        btnSignOut: "Sign Out",
+        signedInAs: "Signed in as ",
+        navHome: "Home",
+        navAbout: "About us",
+        navContents: "Contents",
+        navChallenges: "Challenges",
+        contentsHeading: "Contents",
+        contentsIntro: "Select a topic below to open its page:",
+        tabElectricity: "Understanding Electricity",
+        tabEstimator: "Appliance Energy Consumption Estimator Tool",
+        footerResources: "RESOURCES",
+        footerPictures: "Pictures",
+        footerGraphics: "Digital graphics",
+        footerArticles: "Articles",
+        footerFollow: "Join us on",
+        footerPrivacy: "Privacy policy"
+      },
+      fr: {
+        displayMode: "Mode d'affichage :",
+        btnLight: "Mode clair",
+        btnDark: "Mode sombre",
+        language: "Langue :",
+        signInTitle: "Se connecter à ECE",
+        namePlaceholder: "Nom d'utilisateur ou nom",
+        emailPlaceholder: "Adresse e-mail",
+        btnSignIn: "Se connecter",
+        btnSignOut: "Se déconnecter",
+        signedInAs: "Connecté en tant que ",
+        navHome: "Accueil",
+        navAbout: "À propos",
+        navContents: "Contenu",
+        navChallenges: "Défis",
+        contentsHeading: "Contenu",
+        contentsIntro: "Sélectionnez un sujet ci-dessous pour ouvrir sa page :",
+        tabElectricity: "Comprendre l'électricité",
+        tabEstimator: "Outil d'estimation de la consommation énergétique des appareils",
+        footerResources: "RESSOURCES",
+        footerPictures: "Images",
+        footerGraphics: "Graphiques numériques",
+        footerArticles: "Articles",
+        footerFollow: "Rejoignez-nous sur",
+        footerPrivacy: "Politique de confidentialité"
+      },
+      es: {
+        displayMode: "Modo de pantalla:",
+        btnLight: "Modo claro",
+        btnDark: "Modo oscuro",
+        language: "Idioma:",
+        signInTitle: "Iniciar sesión en ECE",
+        namePlaceholder: "Usuario o nombre",
+        emailPlaceholder: "Correo electrónico",
+        btnSignIn: "Iniciar sesión",
+        btnSignOut: "Cerrar sesión",
+        signedInAs: "Conectado como ",
+        navHome: "Inicio",
+        navAbout: "Sobre nosotros",
+        navContents: "Contenido",
+        navChallenges: "Desafíos",
+        contentsHeading: "Contenido",
+        contentsIntro: "Selecciona un tema a continuación para abrir su página:",
+        tabElectricity: "Entendiendo la electricidad",
+        tabEstimator: "Herramienta estimadora de consumo energético de electrodomésticos",
+        footerResources: "RECURSOS",
+        footerPictures: "Imágenes",
+        footerGraphics: "Gráficos digitales",
+        footerArticles: "Artículos",
+        footerFollow: "Únete a nosotros en",
+        footerPrivacy: "Política de privacidad"
+      }
+    };
+
+    let currentLang = localStorage.getItem("eceLang") || "en";
+
+    function togglePanel(panelId) {
+      const panels = ["menuDrawer", "signInPanel"];
+      panels.forEach(id => {
+        const el = document.getElementById(id);
+        if (id === panelId) {
+          el.classList.toggle("open");
+        } else {
+          el.classList.remove("open");
+        }
+      });
+    }
+
+    function setTheme(mode) {
+      document.body.classList.remove("dark-mode");
+      document.getElementById("btnLight").classList.remove("active-theme");
+      document.getElementById("btnDark").classList.remove("active-theme");
+
+      if (mode === "dark") {
+        document.body.classList.add("dark-mode");
+        document.getElementById("btnDark").classList.add("active-theme");
+      } else {
+        document.getElementById("btnLight").classList.add("active-theme");
+        mode = "light";
+      }
+      localStorage.setItem("eceTheme", mode);
+    }
+
+    function changeLanguage(lang) {
+      currentLang = translations[lang] ? lang : "en";
+      localStorage.setItem("eceLang", currentLang);
+      const t = translations[currentLang];
+
+      document.getElementById("drawerLang").value = currentLang;
+      document.getElementById("footerLang").value = currentLang;
+
+      document.getElementById("lblDisplayMode").textContent = t.displayMode;
+      document.getElementById("btnLight").textContent = t.btnLight;
+      document.getElementById("btnDark").textContent = t.btnDark;
+      document.getElementById("lblLanguage").textContent = t.language;
+
+      document.getElementById("lblSignInTitle").textContent = t.signInTitle;
+      document.getElementById("signInName").placeholder = t.namePlaceholder;
+      document.getElementById("signInEmail").placeholder = t.emailPlaceholder;
+      document.getElementById("btnSignInSubmit").textContent = t.btnSignIn;
+      document.getElementById("btnSignOut").textContent = t.btnSignOut;
+
+      document.getElementById("navHome").textContent = t.navHome;
+      document.getElementById("navAbout").textContent = t.navAbout;
+      document.getElementById("navContents").textContent = t.navContents;
+      document.getElementById("navChallenges").textContent = t.navChallenges;
+
+      document.getElementById("contentsHeading").textContent = t.contentsHeading;
+      document.getElementById("contentsIntro").textContent = t.contentsIntro;
+      document.getElementById("tabElectricity").textContent = t.tabElectricity;
+      document.getElementById("tabEstimator").textContent = t.tabEstimator;
+
+      document.getElementById("footerResources").textContent = t.footerResources;
+      document.getElementById("footerPictures").textContent = t.footerPictures;
+      document.getElementById("footerGraphics").textContent = t.footerGraphics;
+      document.getElementById("footerArticles").textContent = t.footerArticles;
+      document.getElementById("footerFollow").textContent = t.footerFollow;
+      document.getElementById("footerPrivacy").textContent = t.footerPrivacy;
+
+      renderAuthState();
+    }
+
+    function changeCountry(country) {
+      document.getElementById("selectedCountryDisplay").textContent = country;
+      document.getElementById("countrySelect").value = country;
+      localStorage.setItem("eceCountry", country);
+    }
+
+    function completeSignIn() {
+      const name = document.getElementById("signInName").value.trim();
+      const email = document.getElementById("signInEmail").value.trim();
+      if (!name && !email) return;
+      localStorage.setItem("eceSignedInUser", name || email);
+      renderAuthState();
+    }
+
+    function signOutUser() {
+      localStorage.removeItem("eceSignedInUser");
+      renderAuthState();
+    }
+
+    function renderAuthState() {
+      const user = localStorage.getItem("eceSignedInUser");
+      const outView = document.getElementById("signedOutView");
+      const inView = document.getElementById("signedInView");
+      const t = translations[currentLang];
+      if (user) {
+        outView.style.display = "none";
+        inView.style.display = "block";
+        document.getElementById("welcomeUserText").textContent = t.signedInAs + user;
+      } else {
+        outView.style.display = "block";
+        inView.style.display = "none";
+      }
+    }
+
+    const savedTheme = localStorage.getItem("eceTheme") || "light";
+    const savedCountry = localStorage.getItem("eceCountry") || "DRC";
+    setTheme(savedTheme);
+    changeCountry(savedCountry);
+    changeLanguage(currentLang);
+  </script>
+</body>
+</html>
